@@ -1,0 +1,65 @@
+.formulaire-bac-math {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centre le contenu horizontalement */
+  margin: 20px;
+  padding: 20px;
+  border: 1px solid #ccc; /* Ajout d'une bordure autour du formulaire */
+  border-radius: 10px; /* Coins arrondis pour le formulaire */
+  background-color: #f9f9f9; /* Couleur de fond douce */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Ombre légère pour effet de profondeur */
+}
+
+h2 {
+  margin-bottom: 20px; /* Espace en dessous du titre */
+  font-family: Arial, sans-serif; /* Police plus moderne */
+}
+
+.matieres-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centre les éléments de la liste */
+}
+
+.matiere-item {
+  width: 300px; /* Largeur fixe pour chaque élément */
+  margin: 15px 0; /* Marge en haut et en bas */
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff; /* Couleur de fond des éléments */
+  transition: background-color 0.3s; /* Transition douce pour les effets */
+}
+
+.matiere-item:hover {
+  background-color: #f0f0f0; /* Changer la couleur de fond au survol */
+}
+
+input[type="number"] {
+  margin-top: 10px;
+  padding: 5px;
+  width: 60%; /* Réduire la largeur des champs de saisie */
+  font-size: 14px; /* Taille de police plus petite */
+  border: 1px solid #ccc; /* Bordure pour les champs */
+  border-radius: 4px; /* Coins arrondis pour les champs */
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 15px; /* Espacement pour le bouton */
+  font-size: 16px; /* Taille de police pour le bouton */
+  background-color: #28a745; /* Couleur de fond du bouton */
+  color: white; /* Couleur du texte du bouton */
+  border: none; /* Supprime la bordure */
+  border-radius: 5px; /* Coins arrondis pour le bouton */
+  cursor: pointer; /* Change le curseur au survol */
+  transition: background-color 0.3s; /* Transition douce pour les effets */
+}
+
+button:hover {
+  background-color: #218838; /* Couleur du bouton au survol */
+}
+
+h3 {
+  margin-top: 20px; /* Espace au-dessus du résultat */
+}

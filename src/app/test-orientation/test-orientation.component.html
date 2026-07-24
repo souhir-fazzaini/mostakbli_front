@@ -1,0 +1,88 @@
+<div class="test-orientation-container">
+
+  <!-- Chargement -->
+  <div *ngIf="chargement" class="chargement-box">
+    <p>Chargement du test...</p>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="erreur" class="erreur-box">
+    <p>{{ erreur }}</p>
+    <button (click)="chargerQuestions()">Reessayer</button>
+  </div>
+
+  <!-- Questionnaire -->
+  <div *ngIf="!chargement && !erreur && !testTermine" class="test-form">
+    <h2>Test d'orientation</h2>
+    <p class="sous-titre">Reponds a ces questions pour decouvrir les filieres qui te correspondent, meme si tu ne sais pas encore quoi choisir.</p>
+
+    <div class="question-block" *ngFor="let question of questions; let i = index">
+      <h3>{{ i + 1 }}. {{ question.texte }}</h3>
+      <div class="options">
+        <label
+          *ngFor="let option of question.options"
+          class="option-item"
+          [class.selected]="estSelectionne(question.id, option.id)">
+          <input
+            type="radio"
+            [name]="'question-' + question.id"
+            [value]="option.id"
+            (change)="choisirOption(question.id, option.id)">
+          {{ option.texte }}
+        </label>
+      </div>
+    </div>
+
+    <button
+      class="btn-soumettre"
+      [disabled]="!toutesLesQuestionsRepondues()"
+      (click)="soumettre()">
+      Voir mes resultats
+    </button>
+  </div>
+
+  <!-- Resultats -->
+  <div *ngIf="testTermine" class="resultat-test">
+    <h2>Voici les filieres qui te correspondent</h2>
+    <div class="filieres-list"> {{filieresRecommandees}}
+      <div class="filiere-card" *ngFor="let f of filieresRecommandees">
+        <div class="filiere-header">
+          <h4>{{ f.nom }}</h4>
+          <span class="badge" [ngClass]="{
+      'badge-vert': f.tauxEmploi === 'Eleve',
+      'badge-orange': f.tauxEmploi === 'Moyen-eleve',
+      'badge-rouge': f.tauxEmploi === 'Sature'
+    }">{{ f.tauxEmploi }}</span>
+        </div>
+
+        <p>{{ f.description }}</p>
+
+        <div class="filiere-details">
+          <div class="detail-item">
+            <span class="label">Duree des etudes</span>
+            <span class="value">{{ f.dureeEtudes }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Salaire moyen debutant</span>
+            <span class="value">{{ f.salaireMoyenDebutant }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Universites principales</span>
+            <span class="value">{{ f.universitesPrincipales }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Secteurs qui recrutent</span>
+            <span class="value">{{ f.secteursQuiRecrutent }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="filieresRecommandees.length === 0" class="aucun-resultat">
+      <p>Aucune filiere trouvee pour ce profil. Essaie de refaire le test.</p>
+    </div>
+
+    <button class="btn-recommencer" (click)="recommencer()">Refaire le test</button>
+  </div>
+
+</div>

@@ -1,0 +1,40 @@
+<div class="formulaire-bac-math">
+  <h2>Choisissez vos matières en section Mathématiques</h2>
+  <div class="matieres-list">
+    <div class="matiere-item">
+      <h3>Mathématiques (coeff 4)</h3>
+      <input type="number" [(ngModel)]="mathNotes" placeholder="Entrez votre note" min="0" max="20">
+    </div>
+    <div class="matiere-item">
+      <h3>Physique (coeff 3)</h3>
+      <input type="number" [(ngModel)]="physiqueNotes" placeholder="Entrez votre note" min="0" max="20">
+    </div>
+    <div class="matiere-item">
+      <h3>Chimie (coeff 1.5)</h3>
+      <input type="number" [(ngModel)]="chimieNotes" placeholder="Entrez votre note" min="0" max="20">
+    </div>
+    <div class="matiere-item">
+      <h3>Informatique (coeff 1.5)</h3>
+      <input type="number" [(ngModel)]="informatiqueNotes" placeholder="Entrez votre note" min="0" max="20">
+    </div>
+  </div>
+
+  <button (click)="calculerResultat()">Calculer le Résultat</button>
+
+  <div *ngIf="resultat !== null" class="resultat-box">
+    <h3>Votre moyenne pondérée : {{ resultat | number:'1.2-2' }} / 20</h3>
+  </div>
+
+  <div *ngIf="filieres.length > 0" class="filieres-box">
+    <h3>Filières compatibles avec ton profil :</h3>
+    <div class="filiere-card" *ngFor="let f of filieres">
+      <h4>{{ f.nom }}</h4>
+      <p>{{ f.description }}</p>
+      <p><strong>Seuil requis :</strong> {{ f.seuilMinimum }} / 20</p>
+    </div>
+  </div>
+
+  <div *ngIf="erreur" class="erreur-box">
+    <p>{{ erreur }}</p>
+  </div>
+</div>

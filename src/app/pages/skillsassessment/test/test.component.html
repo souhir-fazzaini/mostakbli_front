@@ -1,0 +1,24 @@
+<div class="container">
+  <h2>Test d'Orientation</h2>
+  <form (ngSubmit)="calculerResultat()">
+    <div class="question" *ngFor="let question of questions; let i = index">
+      <p>{{ i + 1 }}. {{ question.text }}</p>
+      <div *ngFor="let option of question.options">
+        <label>
+          <input
+            type="radio"
+            name="q{{ i }}"
+            [value]="option.value"
+            required>
+          {{ option.label }}
+        </label>
+      </div>
+    </div>
+    <button type="submit">Voir Recommandation</button>
+  </form>
+
+  <div *ngIf="resultat">
+    <h3>Votre recommandation :</h3>
+    <p>{{ resultat }}</p>
+  </div>
+</div>

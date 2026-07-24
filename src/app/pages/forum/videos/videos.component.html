@@ -1,0 +1,16 @@
+<div class="specialties-section">
+  <h2>Vidéos des Anciens Étudiants par Spécialité</h2>
+
+  <div class="specialty-list">
+    <div class="specialty-item" *ngFor="let specialty of specialties">
+      <h3>{{ specialty.nom }}</h3>
+      <div class="video-list">
+        <div class="video-item" *ngFor="let video of specialty.videos">
+          <h4>{{ video.titre }}</h4>
+          <p>{{ video.description }}</p>
+          <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(video.videoUrl)" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

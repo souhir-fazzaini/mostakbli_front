@@ -1,0 +1,69 @@
+<div class="inscription-container">
+  <h2 class="title">Mostakbli</h2>
+  <form (ngSubmit)="onSubmit(registerForm)" #registerForm="ngForm">
+    <!-- Nom complet -->
+    <div class="form-group">
+      <label for="fullName">Nom complet</label>
+      <input
+        type="text"
+        id="fullName"
+        name="fullName"
+        required
+        class="form-control"
+      />
+      <div class="error-message" *ngIf="!registerForm.controls['fullName']?.valid && registerForm.controls['fullName']?.touched">
+        Le nom complet est requis.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        class="form-control"
+      />
+      <div class="error-message" *ngIf="!registerForm.controls['email']?.valid && registerForm.controls['email']?.touched">
+        L'email est requis.
+      </div>
+    </div>
+
+    <!-- Mot de passe -->
+    <div class="form-group">
+      <label for="password">Mot de passe</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        class="form-control"
+      />
+      <div class="error-message" *ngIf="!registerForm.controls['password']?.valid && registerForm.controls['password']?.touched">
+        Le mot de passe est requis.
+      </div>
+    </div>
+
+    <!-- Confirmation mot de passe -->
+    <div class="form-group">
+      <label for="confirmPassword">Confirmer le mot de passe</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        name="confirmPassword"
+        required
+        class="form-control"
+      />
+      <div class="error-message" *ngIf="!registerForm.controls['confirmPassword']?.valid && registerForm.controls['confirmPassword']?.touched">
+        La confirmation est requise.
+      </div>
+    </div>
+
+    <!-- Bouton inscription -->
+    <button type="submit" [disabled]="registerForm.invalid" class="btn btn-primary">
+      Inscrire
+    </button>
+  </form>
+</div>

@@ -1,0 +1,31 @@
+.alumni-section {
+  padding: 30px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  margin: 20px;
+}
+
+.alumni-section h2 {
+  text-align: center;
+  color: #333;
+}
+
+.video-list {
+  margin-top: 20px;
+}
+
+.video-item {
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.video-item h4 {
+  margin: 10px 0;
+}
+
+.video-item iframe {
+  width: 100%;
+  height: 315px;
+}

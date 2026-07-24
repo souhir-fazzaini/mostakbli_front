@@ -1,0 +1,62 @@
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 90vh;
+  max-width: 600px;
+  margin: 0 auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+  background-color: #e5e5e5; /* Messenger background color */
+}
+
+.message {
+  margin: 10px 0;
+}
+
+.message .user {
+  background-color: #0084ff; /* User message background (blue like Messenger) */
+  color: white; /* Text color for the user message */
+  padding: 10px;
+  border-radius: 10px;
+  text-align: right;
+  max-width: 70%;
+  margin-left: auto;
+}
+
+.message .bot {
+  background-color: #f0f0f0; /* Bot message background (light gray) */
+  color: #333; /* Text color for bot messages */
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 70%;
+  margin-right: auto;
+}
+
+.input-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #ffffff;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #0084ff; /* Blue button like Messenger */
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0078d4; /* Darker blue on hover */
+}

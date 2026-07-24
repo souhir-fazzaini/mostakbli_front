@@ -1,0 +1,15 @@
+<div class="contact-us-form">
+  <h2>Contactez-nous</h2>
+  <form (ngSubmit)="onSubmit()">
+    <label for="name">Nom</label>
+    <input type="text" id="name" [(ngModel)]="name" name="name" required />
+
+    <label for="email">Email</label>
+    <input type="email" id="email" [(ngModel)]="email" name="email" required />
+
+    <label for="message">Message</label>
+    <textarea id="message" [(ngModel)]="message" name="message" required></textarea>
+
+    <button type="submit">Envoyer</button>
+  </form>
+</div>

@@ -1,0 +1,7 @@
+<div class="faq-container">
+  <h2>Questions Fréquemment Posées</h2>
+  <div *ngFor="let faq of faqs" class="faq-item">
+    <h3>{{ faq.question }}</h3>
+    <p>{{ faq.answer }}</p>
+  </div>
+</div>

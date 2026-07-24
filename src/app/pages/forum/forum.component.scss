@@ -1,0 +1,110 @@
+/* Styles de base pour le conteneur principal */
+.forum-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+h2, h3, h4, h5 {
+  color: #333;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.new-discussion, .new-comment {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.new-discussion h3, .comments h5 {
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* Style des inputs et des textarea */
+input, textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Boutons de soumission */
+button {
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Style des discussions */
+.discussion {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+}
+
+.discussion h4 {
+  color: #333;
+  margin: 0;
+  font-size: 18px;
+}
+
+.discussion p {
+  color: #666;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* Style des commentaires */
+.comments {
+  margin-top: 10px;
+}
+
+.comments p {
+  margin: 5px 0;
+  padding-left: 15px;
+  font-size: 14px;
+  color: #444;
+}
+
+.comments strong {
+  color: #333;
+}
+
+.new-comment {
+  margin-top: 10px;
+}
+
+.new-comment input {
+  width: calc(50% - 10px);
+  margin-right: 10px;
+  display: inline-block;
+}
